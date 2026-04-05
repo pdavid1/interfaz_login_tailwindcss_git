@@ -1,11 +1,279 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'DM Sans', sans-serif; }
+    h1, .brand { font-family: 'Playfair Display', serif; }
+
+    body {
+      background-color: #0d0d0d;
+      min-height: 100vh;
+    }
+
+    .panel-left {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    }
+
+    .accent-line {
+      background: linear-gradient(90deg, #e2b96f, #f5d78e, #c9943a);
+    }
+
+    .input-field {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #f0f0f0;
+      transition: all 0.3s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #e2b96f;
+      background: rgba(226,185,111,0.07);
+      box-shadow: 0 0 0 3px rgba(226,185,111,0.12);
+    }
+    .input-field::placeholder { color: rgba(255,255,255,0.3); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c9943a, #e2b96f);
+      color: #0d0d0d;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(226,185,111,0.3);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .divider-line {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .link-gold { color: #e2b96f; }
+    .link-gold:hover { color: #f5d78e; text-decoration: underline; }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px);
+    }
+
+    .geo-circle {
+      border: 1px solid rgba(226,185,111,0.2);
+      animation: rotateSlow 20s linear infinite;
+    }
+    .geo-circle-inner {
+      border: 1px solid rgba(226,185,111,0.1);
+      animation: rotateSlow 14s linear infinite reverse;
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .dot-grid {
+      background-image: radial-gradient(rgba(226,185,111,0.15) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .fade-in { animation: fadeIn 0.8s ease forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .label-text { color: rgba(255,255,255,0.5); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .eye-btn { color: rgba(255,255,255,0.3); cursor: pointer; transition: color 0.2s; }
+    .eye-btn:hover { color: #e2b96f; }
+
+    .social-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+      transition: all 0.25s ease;
+    }
+    .social-btn:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .checkbox-custom {
+      width: 16px; height: 16px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 3px;
+      background: transparent;
+      cursor: pointer;
+      accent-color: #e2b96f;
+    }
+  </style>
 </head>
-<body>
-    
+<body class="flex items-center justify-center min-h-screen p-4">
+
+  <div class="w-full max-w-4xl flex rounded-2xl overflow-hidden shadow-2xl" style="border: 1px solid rgba(255,255,255,0.07);">
+
+    <!-- Panel Izquierdo -->
+    <div class="panel-left hidden md:flex flex-col justify-between p-10 w-1/2 relative overflow-hidden dot-grid">
+
+      <!-- Círculos geométricos decorativos -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full geo-circle flex items-center justify-center">
+        <div class="w-44 h-44 rounded-full geo-circle-inner flex items-center justify-center">
+          <div class="w-20 h-20 rounded-full" style="border: 1px solid rgba(226,185,111,0.25);"></div>
+        </div>
+      </div>
+
+      <!-- Logo / Marca -->
+      <div class="relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-sm accent-line"></div>
+          <span class="brand text-white text-xl tracking-wide">Aurum</span>
+        </div>
+      </div>
+
+      <!-- Texto central -->
+      <div class="relative z-10 text-center">
+        <div class="accent-line h-px w-12 mx-auto mb-6"></div>
+        <h2 class="brand text-white text-3xl leading-snug mb-4">
+          Bienvenido<br/>de vuelta
+        </h2>
+        <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.45);">
+          Accede a tu cuenta y continúa<br/>donde lo dejaste.
+        </p>
+      </div>
+
+      <!-- Footer del panel -->
+      <div class="relative z-10 text-center">
+        <p class="text-xs" style="color: rgba(255,255,255,0.2);">© 2026 Aurum. Todos los derechos reservados.</p>
+      </div>
+    </div>
+
+    <!-- Panel Derecho — Formulario -->
+    <div class="card flex-1 flex flex-col justify-center px-8 py-12 md:px-12">
+
+      <div class="fade-in max-w-sm mx-auto w-full">
+
+        <!-- Encabezado -->
+        <div class="mb-8">
+          <h1 class="text-white text-2xl mb-1" style="font-family: 'Playfair Display', serif; font-weight: 600;">
+            Iniciar sesión
+          </h1>
+          <p class="text-sm" style="color: rgba(255,255,255,0.4);">Ingresa tus credenciales para continuar</p>
+        </div>
+
+        <!-- Formulario -->
+        <form onsubmit="return false;" class="space-y-5">
+
+          <!-- Email -->
+          <div>
+            <label class="label-text block mb-2">Correo electrónico</label>
+            <input
+              type="email"
+              placeholder="tu@correo.com"
+              class="input-field w-full rounded-lg px-4 py-3 text-sm"
+            />
+          </div>
+
+          <!-- Contraseña -->
+          <div>
+            <label class="label-text block mb-2">Contraseña</label>
+            <div class="relative">
+              <input
+                type="password"
+                id="passwordInput"
+                placeholder="••••••••"
+                class="input-field w-full rounded-lg px-4 py-3 pr-11 text-sm"
+              />
+              <button type="button" class="eye-btn absolute right-3 top-1/2 -translate-y-1/2" onclick="togglePassword()">
+                <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.522 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.478 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Recordar / Olvidé -->
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="checkbox-custom" />
+              <span class="text-xs" style="color: rgba(255,255,255,0.45);">Recordarme</span>
+            </label>
+            <a href="#" class="link-gold text-xs">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <!-- Botón principal -->
+          <button type="submit" class="btn-primary w-full rounded-lg py-3 text-sm mt-1">
+            Acceder
+          </button>
+
+          <!-- Divisor -->
+          <div class="flex items-center gap-3 my-2">
+            <div class="divider-line flex-1 h-px"></div>
+            <span class="text-xs" style="color: rgba(255,255,255,0.25);">o continúa con</span>
+            <div class="divider-line flex-1 h-px"></div>
+          </div>
+
+          <!-- Botones sociales -->
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" class="social-btn rounded-lg py-2.5 text-xs flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Google
+            </button>
+            <button type="button" class="social-btn rounded-lg py-2.5 text-xs flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.268 2.75 1.026A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.026 2.747-1.026.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+              </svg>
+              GitHub
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Registro -->
+        <p class="text-center text-xs mt-8" style="color: rgba(255,255,255,0.35);">
+          ¿No tienes cuenta?
+          <a href="#" class="link-gold ml-1">Regístrate gratis</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('passwordInput');
+      const icon  = document.getElementById('eyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7
+               a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878
+               l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59
+               3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025
+               10.025 0 01-4.132 5.411m0 0L21 21"/>`;
+      } else {
+        input.type = 'password';
+        icon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M2.458 12C3.732 7.943 7.522 5 12 5c4.478 0 8.268 2.943 9.542
+               7-1.274 4.057-5.064 7-9.542 7-4.478 0-8.268-2.943-9.542-7z"/>`;
+      }
+    }
+  </script>
 </body>
 </html>
